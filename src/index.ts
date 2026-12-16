@@ -70,7 +70,7 @@ app.post("/internal/triggers/on-mod-mail", async (c) => {
     });
     return c.json<TriggerResponse>({ status: "ok" });
   }
-  const cmd = /^!ban all (?:@"([\x20-\x7e]+)"|(\d+) ?(d|ms|s)) (?:days=)?(\d+)/.exec(bodyMarkdown);
+  const cmd = /^!ban all (?:@"([\x20-\x21\x23-\x7e]+)"|(\d+) ?(d|ms|s)) (?:days=)?(\d+)/.exec(bodyMarkdown);
   if (cmd) {
     let duration = +cmd[4]!;
     // @ts-expect-error
